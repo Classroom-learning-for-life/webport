@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Math Work Web Port</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+    text-align:center;
+}
+
+header{
+    background:#1e293b;
+    padding:20px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.container{
+    padding:30px;
+}
+
+.game{
+    display:inline-block;
+    background:#1e293b;
+    margin:10px;
+    padding:20px;
+    border-radius:10px;
+    width:200px;
+    transition:0.2s;
+}
+
+.game:hover{
+    background:#334155;
+    transform:scale(1.05);
+}
+
+a{
+    color:white;
+    text-decoration:none;
+}
+
+iframe{
+    width:100%;
+    height:90vh;
+    border:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>Math Work Portal</header>
+
+<div class="container">
+
+<div class="game">
+<a href="?game=1">Game 1</a>
+</div>
+
+<div class="game">
+<a href="?game=2">Game 2</a>
+</div>
+
+<div class="game">
+<a href="?game=3">Game 3</a>
+</div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(location.search)
+const game = params.get("game")
+
+if(game){
+document.body.innerHTML = `
+<iframe src="games/game${game}/index.html"></iframe>
+`
+}
+</script>
+
+</body>
+</html>
